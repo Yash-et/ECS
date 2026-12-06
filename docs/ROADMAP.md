@@ -269,3 +269,25 @@ Features
 - [ ] Improve input validation and error messages
 - [ ] Integrate symbolic calculations with history
 - [ ] Complete module regression testing
+
+## Statistics — Module 05
+
+### Sprint 1: Statistics Engine
+- [x] Descriptive statistics
+- [x] Population and sample variance
+- [x] Quartiles and percentiles
+- [x] Frequency distribution
+- [x] Z-score calculation
+- [x] IQR outlier detection
+- [x] Covariance and correlation
+- [x] Linear regression
+- [x] Unit tests
+
+### Sprint 2: Streamlit Interface
+- [x] Descriptive statistics interface
+- [x] Frequency distribution interface
+- [x] Percentile and Z-score interface
+- [x] Outlier detection interface
+- [x] Correlation and regression interface
+- [x] Manual UI testing
+- [x] Full regression testing
