@@ -1,5 +1,32 @@
 # Engineering Calculator Suite Roadmap
 
+
+## Current Module Tracker — ECS v1.0
+
+Implementation order:
+
+- [x] 01 — Scientific Calculator
+- [x] 02 — Graphing Calculator
+- [ ] 04 — Matrix Calculator
+  - [x] Matrix arithmetic
+  - [x] Scalar multiplication
+  - [x] Transpose
+  - [x] Determinant
+  - [x] Inverse
+  - [x] Rank
+  - [x] LU decomposition
+  - [x] Linear system solver
+  - [x] Backend unit tests (18 passed)
+  - [x] Streamlit interface
+  - [x] Manual functional testing
+- [x] 04.1 — Symbolic Mathematics
+- [ ] 05 — Statistics
+- [ ] 06 — Finance
+- [ ] 07 — Programmer Calculator
+- [ ] 08 — Unit Converter
+- [ ] 09 — AI Assistant
+- [ ] 10 — History
+
 ## ✅ Milestone 1 - Foundation
 
 - [x] Repository structure
