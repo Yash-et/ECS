@@ -291,3 +291,24 @@ Features
 - [x] Correlation and regression interface
 - [x] Manual UI testing
 - [x] Full regression testing
+
+## Finance Calculator — Module 06
+
+### Sprint 1: Finance Engine
+- [x] Simple interest
+- [x] Compound interest
+- [x] EMI calculation
+- [x] Present value
+- [x] Future value
+- [x] CAGR
+- [x] Loan amortization schedule
+- [x] Unit tests (20 passed)
+
+### Sprint 2: Streamlit Interface
+- [x] Interest calculator interface
+- [x] EMI calculator interface
+- [x] Loan amortization schedule
+- [x] CSV export
+- [x] Investment calculator interface
+- [x] Manual UI testing
+- [x] Full regression testing
