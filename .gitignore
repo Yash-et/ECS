@@ -48,5 +48,9 @@ build/
 dist/
 *.egg-info/
 
-# Streamlit cache
+# Streamlit secrets
 .streamlit/secrets.toml
+
+# Local development files
+all_commands.txt
+session_log.txt
