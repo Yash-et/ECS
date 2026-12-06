@@ -195,3 +195,37 @@ Features
 - Unit tested
 
 15 Tests Passing
+
+---
+
+## Symbolic Mathematics — Sprint 1
+
+- [x] Create symbolic mathematics package
+- [x] Implement expression parser
+- [x] Support implicit multiplication and exponent notation
+- [x] Support mathematical constants
+- [x] Implement string, pretty and LaTeX formatting
+- [x] Add parser and formatter tests
+
+### Upcoming
+- [ ] Algebra engine
+- [ ] Calculus engine
+- [ ] Equation solver
+- [ ] Streamlit interface
+- [ ] Comprehensive tests
+
+## Symbolic Mathematics — Sprint 2
+- [x] Implement algebra engine
+- [x] Implement simplification, expansion and factorization
+- [x] Implement collection and substitution
+- [x] Implement differentiation and integration
+- [x] Implement definite integrals and limits
+- [x] Implement Taylor series
+- [x] Implement equation and system solvers
+- [x] Add algebra, calculus and equation tests
+
+### Upcoming
+- [ ] Symbolic Mathematics Streamlit interface
+- [ ] Input validation and error handling
+- [ ] Integration with calculator history
+- [ ] Full module regression tests
