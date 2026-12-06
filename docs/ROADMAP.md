@@ -229,3 +229,16 @@ Features
 - [ ] Input validation and error handling
 - [ ] Integration with calculator history
 - [ ] Full module regression tests
+
+### Symbolic Mathematics — Sprint 3: Streamlit Interface
+- [x] Create independent symbolic package
+- [x] Implement expression parser and formatter
+- [x] Implement algebra engine
+- [x] Implement calculus engine
+- [x] Implement equation solver
+- [x] Pass 27 backend tests
+- [x] Create Streamlit interface
+- [ ] Test all operations through Streamlit
+- [ ] Improve input validation and error messages
+- [ ] Integrate symbolic calculations with history
+- [ ] Complete module regression testing
