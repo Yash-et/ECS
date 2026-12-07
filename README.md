@@ -16,6 +16,8 @@ A Streamlit based software which performs functions more than a calculator and a
 
 [Again...sorry for the delay...updated version would be here soon.]
 
+[Till page 6 working screenshots have been attached]
+
 ## Homepage
 
 ![ECS Homepage — Streamlit application](https://github.com/user-attachments/assets/9bbf398e-7e95-4265-bc09-b18f099f96a0)
@@ -23,6 +25,18 @@ A Streamlit based software which performs functions more than a calculator and a
 ### Scientific Calculator
 
 ![ECS -Scientific Calculator](https://github.com/user-attachments/assets/d39ad586-773d-4f1d-9481-5adde05f22a9)
+
+### Matrix Calculator
+
+![ECS- Matrix Calculator](https://github.com/user-attachments/assets/8892a62d-9aed-4f9c-a746-a84c3165d0e8)
+
+### Symbolic Mathematics
+
+![ECS- Symbolic Mathematics](https://github.com/user-attachments/assets/654117eb-cdb3-4961-84ae-e7422d4ed36e)
+
+### Statistics Calculator
+
+![ECS- Symbolic Calculator](https://github.com/user-attachments/assets/8788286f-90ec-4e56-ae05-c91004727b6b)
 
 ### History
 
