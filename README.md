@@ -18,6 +18,8 @@ A Streamlit based software which performs functions more than a calculator and a
 
 [Till page 6 working screenshots have been attached]
 
+[Dec 8 => Work of prototype for v1.0 in progress and will be updated here soon. Stick with me, till the end..]
+
 ## Homepage
 
 ![ECS Homepage — Streamlit application](https://github.com/user-attachments/assets/9bbf398e-7e95-4265-bc09-b18f099f96a0)
