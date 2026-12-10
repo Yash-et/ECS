@@ -312,3 +312,27 @@ Features
 - [x] Investment calculator interface
 - [x] Manual UI testing
 - [x] Full regression testing
+
+## Programmer Calculator — Module 07
+
+### Sprint 1: Programmer Engine
+- [x] Binary, octal, decimal and hexadecimal conversion
+- [x] Convert input into all supported number systems
+- [x] Bitwise AND, OR and XOR
+- [x] Bitwise NOT
+- [x] Left and right shift operations
+- [x] 8-bit, 16-bit, 32-bit and 64-bit operations
+- [x] Signed and unsigned result representation
+- [x] IEEE-754 32-bit floating-point representation
+- [x] IEEE-754 64-bit floating-point representation
+- [x] Input validation and error handling
+- [x] Unit tests (41 passed)
+
+### Sprint 2: Streamlit Interface
+- [x] Number system conversion interface
+- [x] Bitwise calculator interface
+- [x] Bit-width selection
+- [x] IEEE-754 representation viewer
+- [x] Sign, exponent and mantissa breakdown
+- [x] Manual UI testing
+- [x] Full regression testing (136 passed)
