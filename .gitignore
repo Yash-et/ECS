@@ -1,23 +1,24 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
+*.pyo
+*.egg-info/
 
-# Virtual Environment
+# Virtual Environments
 .venv/
 venv/
 env/
 
 # Environment Variables
 .env
+.env.*
+!.env.example
 
 # Pytest
 .pytest_cache/
 
-# Ruff
+# Linters and Type Checkers
 .ruff_cache/
-
-# MyPy
 .mypy_cache/
 
 # Coverage
@@ -27,30 +28,29 @@ htmlcov/
 # Jupyter
 .ipynb_checkpoints/
 
-# VS Code
+# IDEs
 .vscode/
+.idea/
 
-# macOS
+# Operating Systems
 .DS_Store
-
-# Windows
 Thumbs.db
 
 # SQLite
 *.db
 *.sqlite3
 
-# Logs
+# Logs and Local Development
 *.log
-
-# Build
-build/
-dist/
-*.egg-info/
-
-# Streamlit secrets
-.streamlit/secrets.toml
-
-# Local development files
 all_commands.txt
 session_log.txt
+
+# Streamlit Secrets
+.streamlit/secrets.toml
+
+# Build Artifacts
+build/
+dist/
+
+# Node
+node_modules/

@@ -338,7 +338,7 @@ Features
 - [x] Full regression testing (136 passed)
 
 
-## Unit Converter — Module 08
+## Unit Converter - Module 08
 
 ### Sprint 1: Conversion Engine
 - [x] Length conversion
@@ -366,3 +366,19 @@ Features
 - [x] Conversion result display
 - [x] Manual UI testing
 - [x] Full regression testing
+
+### Module 09 - AI Assistant
+
+- [x] Create provider abstraction for external LLM APIs
+- [x] Implement OpenAI-compatible provider integration
+- [x] Support Groq and OpenAI configuration through `.env`
+- [x] Implement AssistantEngine for message handling
+- [x] Add conversation history management
+- [x] Integrate AI Assistant into Streamlit
+- [x] Add chat history and clear conversation functionality
+- [x] Add loading indicators and error handling
+- [x] Improve mathematical response formatting and LaTeX rendering
+- [x] Test mathematical, algebraic, calculus, and engineering prompts
+- [x] Add unit tests for provider and assistant engine
+- [ ] Integrate existing Symbolic Mathematics module for deterministic calculations
+- [ ] Perform final regression testing
