@@ -336,3 +336,33 @@ Features
 - [x] Sign, exponent and mantissa breakdown
 - [x] Manual UI testing
 - [x] Full regression testing (136 passed)
+
+
+## Unit Converter — Module 08
+
+### Sprint 1: Conversion Engine
+- [x] Length conversion
+- [x] Mass conversion
+- [x] Temperature conversion
+- [x] Area conversion
+- [x] Volume conversion
+- [x] Time conversion
+- [x] Speed conversion
+- [x] Pressure conversion
+- [x] Energy conversion
+- [x] Power conversion
+- [x] Frequency conversion
+- [x] Force conversion
+- [x] Angle conversion
+- [x] Convert to all supported units
+- [x] Input validation and error handling
+- [x] Unit tests (37 passed)
+
+### Sprint 2: Streamlit Interface
+- [x] Category selection
+- [x] Source and target unit selection
+- [x] Single conversion interface
+- [x] Convert-to-all interface
+- [x] Conversion result display
+- [x] Manual UI testing
+- [x] Full regression testing
