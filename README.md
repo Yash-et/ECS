@@ -21,6 +21,8 @@ A Streamlit based software which performs functions more than a calculator and a
 [Dec 8 => Work of prototype for v1.0 in progress and will be updated here soon. Stick with me, till the end..
 Though OO7-Programmer Calci in progress..and now completed]
 
+[Dec 10 => Going with OO8...]
+
 ## Homepage
 
 ![ECS Homepage — Streamlit application](https://github.com/user-attachments/assets/9bbf398e-7e95-4265-bc09-b18f099f96a0)
