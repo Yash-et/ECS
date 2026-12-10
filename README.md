@@ -19,7 +19,7 @@ A Streamlit based software which performs functions more than a calculator and a
 [Till page 6 working screenshots have been attached]
 
 [Dec 8 => Work of prototype for v1.0 in progress and will be updated here soon. Stick with me, till the end..
-Though OO7-Programmer Calci in progress]
+Though OO7-Programmer Calci in progress..and now completed]
 
 ## Homepage
 
@@ -40,6 +40,14 @@ Though OO7-Programmer Calci in progress]
 ### Statistics Calculator
 
 ![ECS- Symbolic Calculator](https://github.com/user-attachments/assets/8788286f-90ec-4e56-ae05-c91004727b6b)
+
+## Programmer Calculator
+
+![ECS- Base Convertor](https://github.com/user-attachments/assets/1374575e-3bb2-4e60-a9f7-b186608f6027)
+
+![ECS- BITWISE Convertor](https://github.com/user-attachments/assets/3918a0bc-14c8-468f-ba85-36119e2fa14b)
+
+![ECS- IEEE-754 Convertor](https://github.com/user-attachments/assets/2eacf42a-a4e9-4661-86a1-ac2ee0883ac3)
 
 ### History
 
