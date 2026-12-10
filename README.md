@@ -59,6 +59,12 @@ Though OO7-Programmer Calci in progress..and now completed]
 
 ![ECS- Unit Converter-Temperature](https://github.com/user-attachments/assets/1f3916e5-3e00-45b1-a8d9-d64c23ef0e57)
 
+## AI Assistant Testing
+
+![ECS- AI Assistant-Test-1](https://github.com/user-attachments/assets/5e190567-bb0f-4ec5-818b-fb755bb164d7)
+
+![ECS- AI Assistant-Test-2](https://github.com/user-attachments/assets/40527687-4050-4f68-8391-8e619757a79c)
+
 ### History
 
 ![ECS- History](https://github.com/user-attachments/assets/60969836-5dea-4c12-a62d-3d9922ed344c)
