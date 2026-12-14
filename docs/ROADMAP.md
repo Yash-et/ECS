@@ -382,3 +382,17 @@ Features
 - [x] Add unit tests for provider and assistant engine
 - [ ] Integrate existing Symbolic Mathematics module for deterministic calculations
 - [ ] Perform final regression testing
+
+### Safe Mathematical Expression Parser
+
+- [x] AST-based expression evaluation
+- [x] Whitelisted mathematical functions and constants
+- [x] Implicit multiplication support
+- [x] Numeric literal validation
+- [x] Expression length, node and depth limits
+- [x] Power and factorial limits
+- [x] Unsafe Python expression rejection
+- [x] Dedicated parser test suite
+- [ ] Integrate SafeExpressionParser into symbolic/parser.py
+- [ ] Regression testing across Algebra, Calculus and Equations
+- [ ] Integrate safe validation into AI Assistant
