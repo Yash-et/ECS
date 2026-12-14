@@ -3,6 +3,7 @@ from sympy import E, pi, sin, sqrt
 from symbolic.safe_parser import SafeExpressionParser
 from sympy import Symbol
 from sympy import sympify
+from core.scientific import ScientificEngine
 @pytest.mark.parametrize(
     "expression",
     [
@@ -128,3 +129,29 @@ def test_implicit_multiplication_extended(expression, expected):
     result = SafeExpressionParser.parse(expression)
     assert result.equals(sympify(expected))
     #assert str(result) == expected
+    
+def test_postfix_factorial():
+    assert SafeExpressionParser.parse("5!") == 120
+
+def test_parenthesized_factorial():
+    assert SafeExpressionParser.parse("(3+2)!") == 120
+
+def test_factorial_function_still_works():
+    assert SafeExpressionParser.parse("factorial(5)") == 120
+    
+def test_undefined_variable():
+    with pytest.raises(ValueError, match="undefined variable"):
+        ScientificEngine.evaluate("3x")
+        
+def test_postfix_factorial():
+    assert SafeExpressionParser.parse("5!") == 120
+
+def test_parenthesized_factorial():
+    assert SafeExpressionParser.parse("(3+2)!") == 120
+
+def test_nested_parenthesized_factorial():
+    assert SafeExpressionParser.parse("(2+(3*2))!") == 40320
+
+def test_function_expression_factorial():
+    assert SafeExpressionParser.parse("factorial(3)!") == 720
+    

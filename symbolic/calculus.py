@@ -5,7 +5,6 @@ from sympy import (
     limit,
     series,
     oo,
-    sympify,
 )
 
 from symbolic.parser import SymbolicParser

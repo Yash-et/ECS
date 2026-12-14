@@ -1,13 +1,12 @@
-
 import ast
 import io
+import re
 import math
 import operator
 import tokenize
 from sympy import Mul
 from sympy.printing.str import StrPrinter
 from sympy.polys.polyerrors import PolynomialError
-
 from sympy import (
     Abs,
     E,
@@ -150,10 +149,103 @@ class SafeExpressionParser:
 
     @classmethod
     def _normalize_expression(cls, expression: str) -> str:
-
         expression = expression.replace("^", "**")
-
+        expression = cls._convert_postfix_factorials(expression)
         return cls._insert_implicit_multiplication(expression)
+
+    @classmethod
+    def _convert_postfix_factorials(cls, expression: str) -> str:
+        try:
+            tokens = list(
+                tokenize.generate_tokens(
+                    io.StringIO(expression).readline
+                )
+            )
+        except (tokenize.TokenError, IndentationError) as exc:
+            raise ValueError("Invalid mathematical expression.") from exc
+
+        ignored = {
+            tokenize.ENCODING,
+            tokenize.ENDMARKER,
+            tokenize.NEWLINE,
+            tokenize.NL,
+            tokenize.INDENT,
+            tokenize.DEDENT,
+        }
+
+        output = [
+            (token.type, token.string)
+            for token in tokens
+            if token.type not in ignored
+        ]
+
+        index = 0
+
+        while index < len(output):
+            if output[index][1] != "!":
+                index += 1
+                continue
+
+            if not output:
+                raise ValueError("Invalid factorial expression.")
+
+            end = index
+            last = output[end - 1][1] if end > 0 else ""
+
+            if end == 0:
+                raise ValueError("Factorial requires an operand.")
+
+            if last == ")":
+                depth = 0
+                start = None
+
+                for position in range(end - 1, -1, -1):
+                    value = output[position][1]
+
+                    if value == ")":
+                        depth += 1
+                    elif value == "(":
+                        depth -= 1
+
+                        if depth == 0:
+                            start = position
+                            break
+
+                if start is None:
+                    raise ValueError("Invalid factorial expression.")
+
+                if (
+                    start > 0
+                    and output[start - 1][0] == tokenize.NAME
+                    and output[start - 1][1] in cls.FUNCTIONS
+                ):
+                    start -= 1
+
+            elif output[end - 1][0] in {
+                tokenize.NUMBER,
+                tokenize.NAME,
+            }:
+                start = end - 1
+
+            else:
+                raise ValueError("Factorial requires a valid operand.")
+
+            operand = output[start:end]
+
+            output = (
+                output[:start]
+                + [
+                    (tokenize.NAME, "factorial"),
+                    (tokenize.OP, "("),
+                ]
+                + operand
+                + [(tokenize.OP, ")")]
+                + output[index + 1:]
+            )
+
+            index = start + len(operand) + 3
+
+        return "".join(value for _, value in output)
 
     @classmethod
     def _insert_implicit_multiplication(cls, expression: str):

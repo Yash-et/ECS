@@ -1,3 +1,6 @@
+
+import pytest
+
 from core.scientific import ScientificEngine
 
 
@@ -22,3 +25,10 @@ def test_exp():
         ScientificEngine.evaluate("exp(2)"),
         5,
     ) == 7.38906
+
+def test_postfix_factorial():
+    assert ScientificEngine.evaluate("5!") == 120
+    
+def test_undefined_variable():
+    with pytest.raises(ValueError, match="undefined variable"):
+        ScientificEngine.evaluate("3x")
