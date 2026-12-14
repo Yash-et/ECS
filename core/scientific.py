@@ -3,7 +3,6 @@ Scientific expression evaluator.
 """
 
 from __future__ import annotations
-
 from sympy import (
     E,
     pi,
@@ -15,65 +14,48 @@ from sympy import (
     exp,
     factorial,
 )
-
-from sympy.parsing.sympy_parser import (
-    parse_expr,
-    standard_transformations,
-    implicit_multiplication_application,
-)
-
 from core.parser import ExpressionParser
-
+from symbolic.safe_parser import SafeExpressionParser
 
 class ScientificEngine:
     """
-    Scientific calculator engine using SymPy.
+    Scientific calculator engine using safe AST-based parsing.
     """
-
-    transformations = (
-        standard_transformations
-        + (implicit_multiplication_application,)
-    )
 
     LOCAL_DICT = {
         "pi": pi,
         "e": E,
-
         "sin": sin,
         "cos": cos,
         "tan": tan,
-
         "sqrt": sqrt,
-
         "log": log,
         "ln": log,
-
         "exp": exp,
-
         "factorial": factorial,
     }
 
     @classmethod
     def evaluate(cls, expression: str):
         """
-        Evaluate mathematical expression.
+        Evaluate a mathematical expression.
         """
 
-        expression = ExpressionParser.preprocess(
-            expression
-        )
+        expression = ExpressionParser.preprocess(expression)
 
         try:
-            expr = parse_expr(
-                expression,
-                local_dict=cls.LOCAL_DICT,
-                transformations=cls.transformations,
-                evaluate=True,
-            )
+            expr = SafeExpressionParser.parse(expression)
 
         except Exception as exc:
+            raise ValueError(f"Invalid expression: {exc}") from exc
+        
+        if expr.free_symbols:
+            variables = ", ".join(
+                sorted(str(symbol) for symbol in expr.free_symbols)
+            )
             raise ValueError(
-                f"Invalid expression: {exc}"
+                f"Cannot evaluate expression numerically: "
+                f"undefined variable(s): {variables}"
             )
 
         if expr.is_Integer:
