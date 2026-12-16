@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 from finance.engine import FinanceEngine
+from services.history_service import HistoryService
 
 st.title("💰 Finance Calculator")
 st.caption("Interest, loan, investment and financial planning calculations.")
@@ -69,6 +70,16 @@ with interest_tab:
                     principal, annual_rate, time_years, frequency
                 )
 
+            HistoryService.save(
+                (
+                    f"{interest_type}: Principal={principal}, "
+                    f"Rate={annual_rate}%, Years={time_years}, "
+                    f"Frequency={frequency}"
+                ),
+                result,
+                source="Finance",
+            )
+            
             col1, col2, col3 = st.columns(3)
 
             col1.metric("Principal", f"{result['principal']:,.2f}")
@@ -111,6 +122,15 @@ with loan_tab:
                 loan_amount, loan_rate, tenure_months
             )
 
+            HistoryService.save(
+                (
+                    f"EMI : Loan ={loan_amount}, "
+                    f"Rate={loan_rate}%, Tenure={tenure_years} years"
+                ),
+                emi_result,
+                source="Finance",
+            )
+
             col1, col2, col3 = st.columns(3)
 
             col1.metric("Monthly EMI", f"{emi_result['monthly_emi']:,.2f}")
@@ -128,7 +148,14 @@ with loan_tab:
             result = FinanceEngine.loan_amortization(
                 loan_amount, loan_rate, tenure_months
             )
-
+            HistoryService.save(
+                (
+                    f"Loan Amortization: Loan={loan_amount}, "
+                    f"Rate={loan_rate}%, Tenure={tenure_months} months"
+                ),
+                result,
+                source="Finance",
+            )
             schedule = pd.DataFrame(result["schedule"])
 
             st.dataframe(
@@ -196,7 +223,14 @@ with investment_tab:
                 )
                 st.metric("Future Value", f"{result:,.2f}")
                 st.metric("Investment Gain", f"{result - present_value:,.2f}")
-
+                HistoryService.save(
+                    (
+                        f"Future Value: Present Value={present_value}, "
+                        f"Rate={rate}%, Years={years}"
+                    ),
+                    result,
+                    source="Finance",
+                )
             except ValueError as error:
                 st.error(str(error))
 
@@ -228,7 +262,14 @@ with investment_tab:
                     future_value, rate, years
                 )
                 st.metric("Present Value", f"{result:,.2f}")
-
+                HistoryService.save(
+                    (
+                        f"Present Value: Future Value={future_value}, "
+                        f"Rate={rate}%, Years={years}"
+                    ),
+                    result,
+                    source="Finance",
+                )
             except ValueError as error:
                 st.error(str(error))
 
@@ -260,7 +301,14 @@ with investment_tab:
                     beginning_value, ending_value, years
                 )
                 st.metric("Compound Annual Growth Rate", f"{result:.4f}%")
-
+                HistoryService.save(
+                    (
+                        f"CAGR: Beginning={beginning_value}, "
+                        f"Ending={ending_value}, Years={years}"
+                    ),
+                    result,
+                    source="Finance",
+                )
             except ValueError as error:
                 st.error(str(error))
 

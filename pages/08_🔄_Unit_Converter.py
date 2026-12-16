@@ -1,5 +1,6 @@
 import streamlit as st
 from converter.engine import UnitConverter
+from services.history_service import HistoryService
 
 st.set_page_config(
     page_title="Unit Converter",
@@ -90,6 +91,11 @@ if convert_clicked:
             from_unit,
             to_unit,
         )
+        HistoryService.save(
+            f"{category}: {value} {from_unit} to {to_unit}",
+            result,
+            source="Unit Converter",
+        )
 
         st.success("Conversion completed successfully.")
 
@@ -117,6 +123,12 @@ if convert_all_clicked:
             value,
             category,
             from_unit,
+        )
+
+        HistoryService.save(
+            f"{category}: {value} {from_unit} to all units",
+            results,
+            source="Unit Converter",
         )
 
         st.success("All conversions completed successfully.")

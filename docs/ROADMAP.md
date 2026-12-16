@@ -1,31 +1,45 @@
 # Engineering Calculator Suite Roadmap
 
-
 ## Current Module Tracker — ECS v1.0
 
 Implementation order:
 
-- [x] 01 — Scientific Calculator
-- [x] 02 — Graphing Calculator
-- [ ] 04 — Matrix Calculator
+- [x] 01 — Home
+- [x] 02 — Scientific Calculator
+- [x] 03 — Graphing Calculator
+  - [x] Single-function plotting
+  - [x] Multiple-function plotting (up to five functions)
+  - [x] Interactive Plotly graph
+  - [x] Add/remove function inputs
+  - [x] Graph History integration
+  - [x] Backend unit tests (21 passed)
+  - [x] Manual functional testing
+- [x] 04 — Matrix Calculator
   - [x] Matrix arithmetic
   - [x] Scalar multiplication
   - [x] Transpose
-  - [x] Determinant
-  - [x] Inverse
-  - [x] Rank
-  - [x] LU decomposition
+  - [x] Determinant and inverse
+  - [x] Rank and LU decomposition
   - [x] Linear system solver
-  - [x] Backend unit tests (18 passed)
-  - [x] Streamlit interface
-  - [x] Manual functional testing
+  - [x] Streamlit interface and manual testing
 - [x] 04.1 — Symbolic Mathematics
-- [ ] 05 — Statistics
-- [ ] 06 — Finance
-- [ ] 07 — Programmer Calculator
-- [ ] 08 — Unit Converter
-- [ ] 09 — AI Assistant
-- [ ] 10 — History
+  - [x] Parser and formatter
+  - [x] Algebra operations
+  - [x] Calculus operations
+  - [x] Equation and system solvers
+  - [x] Streamlit interface
+- [x] 05 — Statistics
+- [x] 06 — Finance
+- [x] 07 — Programmer Calculator
+- [x] 08 — Unit Converter
+- [x] 09 — AI Assistant
+- [x] 10 — History
+
+### Current regression status
+
+- [x] Graphing tests (21 passed)
+- [x] History tests (10 passed)
+- [x] Full project regression (273 passed)
 
 ## ✅ Milestone 1 - Foundation
 
@@ -39,84 +53,127 @@ Implementation order:
 
 ---
 
-## 🚧 Milestone 2 - Scientific Engine
+## ✅ Milestone 2 - Scientific Engine
 
 - [x] Expression parser
 - [x] SymPy integration
 - [x] Basic expression evaluation
-- [ ] Scientific keypad
-- [ ] Memory operations
-- [ ] Degree/Radian mode
-- [ ] Calculation history
-- [ ] Precision selector
+- [x] Scientific keypad
+- [x] Memory operations (M+, M-, MR, MC)
+- [x] Precision selector
+- [x] SQLite calculation history
+- [x] Input validation
+- [x] Scientific functions
+- [x] Session state management
+- [x] Unit tests
+
+### Status
+
+Stable - ECS v1.0
+---
+
+## ✅ Milestone 3 - Graphing Calculator v1.0
+
+- [x] Plot a single function
+- [x] Plot multiple functions simultaneously
+- [x] Support up to five function inputs
+- [x] Interactive graph rendering using Plotly
+- [x] Zoom and pan
+- [x] Expression validation and error handling
+- [x] Graph History integration
+- [x] Session-state management for function inputs
+- [x] Backend unit tests (21 passed)
+- [x] Manual functional testing
+- [x] Full regression testing
+
+### Status
+
+Stable — ECS v1.0
+---
+
+## ✅ Milestone 4 - Symbolic Mathematics
+
+- [x] Expression parser and formatter
+- [x] Algebra operations (simplify, expand, factor)
+- [x] Calculus operations (differentiate, integrate, limits)
+- [x] Equation and system solvers
+- [x] Taylor series
+- [x] Streamlit interface
+- [x] History integration
+- [x] Backend tests and manual functional testing
 
 ---
 
-## ⏳ Milestone 3 - Graphing
+## ✅ Milestone 5 - Matrix Calculator
 
-- [ ] Plot single function
-- [ ] Plot multiple functions
-- [ ] Zoom & pan
-- [ ] Intersections
-- [ ] Tangents
-- [ ] Derivatives
+- [x] Matrix arithmetic
+- [x] Scalar multiplication
+- [x] Transpose
+- [x] Determinant and inverse
+- [x] Rank and LU decomposition
+- [x] Linear system solver
+- [x] Streamlit interface and manual testing
 
----
-
-## ⏳ Milestone 4 - Symbolic Mathematics
-
-- [ ] Simplify
-- [ ] Expand
-- [ ] Factor
-- [ ] Differentiate
-- [ ] Integrate
-- [ ] Solve equations
+Future enhancements:
+- [ ] Eigenvalues and eigenvectors
+- [ ] QR decomposition
+- [ ] SVD decomposition
 
 ---
 
-## ⏳ Milestone 5 - Matrix Module
+## ✅ Milestone 6 - Statistics
 
-- [ ] Matrix arithmetic
-- [ ] Determinant
-- [ ] Inverse
-- [ ] Eigenvalues
-- [ ] LU / QR / SVD
-
----
-
-## ⏳ Milestone 6 - Statistics
-
-- [ ] Descriptive statistics
-- [ ] Correlation
-- [ ] Regression
-- [ ] Distribution plots
+- [x] Descriptive statistics
+- [x] Variance, quartiles and percentiles
+- [x] Frequency distributions
+- [x] Z-scores and outlier detection
+- [x] Covariance and correlation
+- [x] Linear regression
+- [x] Streamlit interface and manual testing
 
 ---
 
-## ⏳ Milestone 7 - Finance
+## ✅ Milestone 7 - Finance
 
-- [ ] EMI
-- [ ] SIP
-- [ ] NPV
-- [ ] IRR
+- [x] Simple and compound interest
+- [x] EMI calculations
+- [x] Present and future value
+- [x] CAGR
+- [x] Loan amortization
+- [x] Streamlit interface and manual testing
 
----
-
-## ⏳ Milestone 8 - Programmer Calculator
-
-- [ ] Base conversions
-- [ ] Bitwise operations
-- [ ] IEEE-754 viewer
+Future enhancements:
+- [ ] SIP calculator
+- [ ] NPV and IRR
 
 ---
 
-## ⏳ Milestone 9 - AI Assistant
+## ✅ Milestone 8 - Programmer Calculator
 
-- [ ] Equation explanation
-- [ ] OCR
-- [ ] Natural language calculations
+- [x] Number-base conversions
+- [x] Bitwise operations
+- [x] Bit-width handling
+- [x] Signed and unsigned integers
+- [x] IEEE-754 floating-point representation
+- [x] Streamlit interface and manual testing
 
 ---
+
+## 🚧 Milestone 9 - AI Assistant
+
+- [x] LLM provider abstraction
+- [x] Assistant chat interface
+- [x] Conversation handling
+- [x] Mathematical response formatting
+- [x] Error handling and configuration
+- [x] History integration
+- [ ] Deterministic Symbolic Mathematics integration
+- [ ] Safe mathematical validation integration
+- [ ] Final integration regression testing
+
+Future enhancements:
+- [ ] OCR-based mathematical input
+
 ---
 
 ## 📌 Completed Milestone 2 (Scientific Engine v1)
@@ -142,7 +199,6 @@ Implementation order:
 - Better exception handling
 - Expression validation
 
----
 ---
 
 ## 🚧 Scientific Calculator v2
@@ -192,7 +248,6 @@ Implementation order:
 Ready for Scientific Calculator v3.
 
 ---
----
 
 # ✅ Module Completed
 
@@ -203,26 +258,23 @@ Status: Stable
 Version: v1.0
 
 ---
-
 ## Graphing Calculator
 
 Status: Stable
 
 Version: v1.0
 
-Features
+Features:
 
-- Expression plotting
-- Multiple functions
-- Interactive graphs
-- Themes
-- CSV export
-- Saved configurations
-- Plot customization
-- Unit tested
-
-15 Tests Passing
-
+- Single-function plotting
+- Multiple simultaneous functions (up to five)
+- Interactive Plotly graphs
+- Zoom and pan
+- Expression validation
+- Graph History integration
+- Session-state preservation
+- Backend unit tests (21 passed)
+- Full project regression (273 passed)
 ---
 
 ## Symbolic Mathematics — Sprint 1
@@ -234,12 +286,12 @@ Features
 - [x] Implement string, pretty and LaTeX formatting
 - [x] Add parser and formatter tests
 
-### Upcoming
-- [ ] Algebra engine
-- [ ] Calculus engine
-- [ ] Equation solver
-- [ ] Streamlit interface
-- [ ] Comprehensive tests
+### Completed
+- [x] Algebra engine
+- [x] Calculus engine
+- [x] Equation solver
+- [x] Streamlit interface
+- [x] Comprehensive backend tests (27 passed)
 
 ## Symbolic Mathematics — Sprint 2
 - [x] Implement algebra engine
@@ -250,12 +302,14 @@ Features
 - [x] Implement Taylor series
 - [x] Implement equation and system solvers
 - [x] Add algebra, calculus and equation tests
+- [x] History integration
 
-### Upcoming
-- [ ] Symbolic Mathematics Streamlit interface
-- [ ] Input validation and error handling
-- [ ] Integration with calculator history
-- [ ] Full module regression tests
+### Completed
+- [x] Symbolic Mathematics Streamlit interface
+- [x] Safe expression parsing and input validation
+- [x] Error handling
+- [x] Integration with calculator history
+- [x] Module regression testing
 
 ### Symbolic Mathematics — Sprint 3: Streamlit Interface
 - [x] Create independent symbolic package
@@ -265,10 +319,10 @@ Features
 - [x] Implement equation solver
 - [x] Pass 27 backend tests
 - [x] Create Streamlit interface
-- [ ] Test all operations through Streamlit
-- [ ] Improve input validation and error messages
-- [ ] Integrate symbolic calculations with history
-- [ ] Complete module regression testing
+- [x] Test all operations through Streamlit
+- [x] Safe input validation and error handling
+- [x] Integrate symbolic calculations with history
+- [x] Complete module regression testing (273 full-suite tests passed)
 
 ## Statistics — Module 05
 
@@ -291,8 +345,8 @@ Features
 - [x] Correlation and regression interface
 - [x] Manual UI testing
 - [x] Full regression testing
-
-## Finance Calculator — Module 06
+- [x] History integration
+## Finance Calculator - Module 06
 
 ### Sprint 1: Finance Engine
 - [x] Simple interest
@@ -312,8 +366,8 @@ Features
 - [x] Investment calculator interface
 - [x] Manual UI testing
 - [x] Full regression testing
-
-## Programmer Calculator — Module 07
+- [x] History integration
+## Programmer Calculator - Module 07
 
 ### Sprint 1: Programmer Engine
 - [x] Binary, octal, decimal and hexadecimal conversion
@@ -336,8 +390,7 @@ Features
 - [x] Sign, exponent and mantissa breakdown
 - [x] Manual UI testing
 - [x] Full regression testing (136 passed)
-
-
+- [x] History integration
 ## Unit Converter - Module 08
 
 ### Sprint 1: Conversion Engine
@@ -366,7 +419,7 @@ Features
 - [x] Conversion result display
 - [x] Manual UI testing
 - [x] Full regression testing
-
+- [x] History integration
 ### Module 09 - AI Assistant
 
 - [x] Create provider abstraction for external LLM APIs
@@ -393,6 +446,6 @@ Features
 - [x] Power and factorial limits
 - [x] Unsafe Python expression rejection
 - [x] Dedicated parser test suite
-- [ ] Integrate SafeExpressionParser into symbolic/parser.py
-- [ ] Regression testing across Algebra, Calculus and Equations
+- [x] Integrate SafeExpressionParser into symbolic/parser.py
+- [x] Regression testing across Algebra, Calculus and Equations
 - [ ] Integrate safe validation into AI Assistant

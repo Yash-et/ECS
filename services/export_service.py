@@ -1,26 +1,21 @@
 import csv
-
-
+import io
 class ExportService:
 
     @staticmethod
     def export(history):
+        output = io.StringIO()
 
-        with open(
-            "history.csv",
-            "w",
-            newline="",
-            encoding="utf-8",
-        ) as file:
+        writer = csv.writer(output)
 
-            writer = csv.writer(file)
+        writer.writerow([
+            "ID",
+            "Expression",
+            "Result",
+            "Timestamp",
+            "Source",
+        ])
 
-            writer.writerow(
-                [
-                    "Expression",
-                    "Result",
-                    "Timestamp",
-                ]
-            )
+        writer.writerows(history)
 
-            writer.writerows(history)
+        return output.getvalue().encode("utf-8-sig")

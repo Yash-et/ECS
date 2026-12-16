@@ -1,7 +1,6 @@
-
 import streamlit as st
 from sympy import pretty
-
+from services.history_service import HistoryService
 from symbolic.parser import SymbolicParser
 from symbolic.formatter import SymbolicFormatter
 from symbolic.algebra import AlgebraEngine
@@ -100,7 +99,16 @@ with algebra_tab:
             )
 
     if st.button("Calculate", key="algebra_calculate", type="primary"):
+        
+        history_expression = (
+            f"{algebra_operation}: {expression}"
+            )
 
+        if variable:
+            history_expression += f", Variable={variable}"
+
+        if replacement:
+            history_expression += f", Replacement={replacement}"
         try:
             if algebra_operation == "Simplify":
                 result = AlgebraEngine.simplify(expression)
@@ -127,6 +135,12 @@ with algebra_tab:
             else:
                 result = AlgebraEngine.cancel(expression)
 
+            HistoryService.save(
+                history_expression,
+                result,
+                source="Symbolic",
+            )
+            
             display_result(result)
 
         except Exception as error:
@@ -164,7 +178,7 @@ with calculus_tab:
         value="x",
         key="calculus_variable",
     )
-
+        
     if calculus_operation == "Differentiation":
 
         derivative_order = st.number_input(
@@ -232,6 +246,31 @@ with calculus_tab:
             )
 
     if st.button("Calculate", key="calculus_calculate", type="primary"):
+        
+        history_expression = (
+                f"{calculus_operation}: "
+                f"{calculus_expression}, Variable={calculus_variable}"
+            )
+        
+        if calculus_operation == "Differentiation":
+            history_expression += (
+                f", Order={int(derivative_order)}"
+            )
+        
+        elif calculus_operation == "Definite Integration":
+            history_expression += (
+                f", Bounds=({lower_bound}, {upper_bound})"
+            )
+        
+        elif calculus_operation == "Limit":
+            history_expression += (
+                f", Point={limit_point}, Direction={limit_direction}"
+            )
+        
+        elif calculus_operation == "Taylor Series":
+            history_expression += (
+                f", Point={series_point}, Order={int(series_order)}"
+            )
 
         try:
             if calculus_operation == "Differentiation":
@@ -276,6 +315,12 @@ with calculus_tab:
                     int(series_order),
                 )
 
+            HistoryService.save(
+                history_expression,
+                result,
+                source="Symbolic",
+            )
+            
             display_result(result)
 
         except Exception as error:
@@ -345,7 +390,24 @@ with equation_tab:
         )
 
     if st.button("Solve", key="equation_solve", type="primary"):
+        if equation_operation == "Single Equation":
+            history_expression = (
+                f"{equation_operation}: {equation}, "
+                f"Variable={solving_variable}"
+            )
 
+        elif equation_operation in ["Linear System", "Nonlinear System"]:
+            history_expression = (
+                f"{equation_operation}: {equations_text}, "
+                f"Variables={variables_text}"
+            )
+
+        else:
+            history_expression = (
+                f"{equation_operation}: {polynomial}, "
+                f"Variable={root_variable}"
+            )
+            
         try:
             if equation_operation == "Single Equation":
 
@@ -389,6 +451,12 @@ with equation_tab:
                     root_variable,
                 )
 
+            HistoryService.save(
+                history_expression,
+                result,
+                source="Symbolic",
+            )
+            
             display_result(result)
 
         except Exception as error:

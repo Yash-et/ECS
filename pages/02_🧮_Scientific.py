@@ -43,29 +43,26 @@ with col1:
     if st.button("Calculate", use_container_width=True):
 
         try:
-
             result = ScientificEngine.evaluate(
                 st.session_state.expression
             )
-            HistoryService.save(
-                st.session_state.expression,
-                result,
-            )
-            if isinstance(result, float):
 
+            if isinstance(result, float):
                 result = round(
                     result,
                     st.session_state.precision,
                 )
+
             st.session_state.result = result
+
             HistoryService.save(
                 st.session_state.expression,
                 result,
             )
+
             st.success(result)
 
         except Exception as e:
-
             st.error(str(e))
 
 with col2:

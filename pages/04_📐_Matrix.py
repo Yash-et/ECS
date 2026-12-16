@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 import streamlit as st
-
+from services.history_service import HistoryService
 from core.matrix import MatrixEngine
 
 st.set_page_config(page_title="Matrix Calculator", page_icon="📐", layout="wide")
@@ -90,13 +90,21 @@ if operation in ["Addition", "Subtraction", "Multiplication"]:
 
     with col2:
         matrix_b = matrix_input("Matrix B", "matrix_b")
+    
+    history_expression = (
+        f"{operation}: A={matrix_a.tolist()}, B={matrix_b.tolist()}"
+    )
 
 elif operation == "Scalar Multiplication":
     matrix_a = matrix_input("Matrix A", "matrix_a")
     scalar = st.number_input("Scalar", value=1.0)
+    history_expression = (
+        f"{operation}: A={matrix_a.tolist()}, Scalar={scalar}"
+    )
 
 elif operation in ["Transpose", "Determinant", "Inverse", "Rank", "LU Decomposition"]:
     matrix_a = matrix_input("Matrix A", "matrix_a")
+    history_expression = f"{operation}: A={matrix_a.tolist()}"
 
 elif operation == "Solve Linear System":
     matrix_a = matrix_input("Coefficient Matrix A", "matrix_a")
@@ -104,40 +112,78 @@ elif operation == "Solve Linear System":
         "Right-hand side vector B (comma-separated)",
         value="1, 2",
     )
+    history_expression = (
+            f"{operation}: A={matrix_a.tolist()}, B={vector_b}"
+        )
 
 if st.button("Calculate", type="primary", use_container_width=True):
     try:
         if operation == "Addition":
             result = MatrixEngine.add(matrix_a, matrix_b)
             display_matrix(result)
-
+            HistoryService.save(
+                        history_expression,
+                        result,
+                        source="Matrix",
+                    )
         elif operation == "Subtraction":
             result = MatrixEngine.subtract(matrix_a, matrix_b)
             display_matrix(result)
-
+            HistoryService.save(
+                        history_expression,
+                        result,
+                        source="Matrix",
+                    )
         elif operation == "Multiplication":
             result = MatrixEngine.multiply(matrix_a, matrix_b)
             display_matrix(result)
-
+            HistoryService.save(
+                        history_expression,
+                        result,
+                        source="Matrix",
+                    )
         elif operation == "Scalar Multiplication":
             result = MatrixEngine.scalar_multiply(matrix_a, scalar)
             display_matrix(result)
-
+            HistoryService.save(
+                        history_expression,
+                        result,
+                        source="Matrix",
+                    )
         elif operation == "Transpose":
             result = MatrixEngine.transpose(matrix_a)
             display_matrix(result)
-
+            HistoryService.save(
+                        history_expression,
+                        result,
+                        source="Matrix",
+                    )
         elif operation == "Determinant":
             result = MatrixEngine.determinant(matrix_a)
             st.metric("Determinant", f"{result:.6g}")
-
+            HistoryService.save(
+                        history_expression,
+                        result,
+                        source="Matrix",
+                    )
+            
         elif operation == "Inverse":
             result = MatrixEngine.inverse(matrix_a)
             display_matrix(result, "Inverse Matrix")
+            HistoryService.save(
+                        history_expression,
+                        result,
+                        source="Matrix",
+                    )
 
         elif operation == "Rank":
             result = MatrixEngine.rank(matrix_a)
             st.metric("Matrix Rank", result)
+            HistoryService.save(
+                        history_expression,
+                        result,
+                        source="Matrix",
+                    )
 
         elif operation == "LU Decomposition":
             result = MatrixEngine.lu_decomposition(matrix_a)
@@ -153,6 +199,11 @@ if st.button("Calculate", type="primary", use_container_width=True):
             with col3:
                 display_matrix(result["U"], "Upper Triangular (U)")
 
+            HistoryService.save(
+                        history_expression,
+                        result,
+                        source="Matrix",
+                    )
         elif operation == "Solve Linear System":
             try:
                 vector = [float(value.strip()) for value in vector_b.split(",")]
@@ -167,7 +218,13 @@ if st.button("Calculate", type="primary", use_container_width=True):
                 hide_index=True,
                 use_container_width=True,
             )
-
+    
+        HistoryService.save(
+            history_expression,
+            result,
+            source="Matrix",
+        )
+            
     except ValueError as error:
         st.error(str(error))
 
