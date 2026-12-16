@@ -3,6 +3,7 @@ import os
 import re
 import streamlit as st
 from dotenv import load_dotenv
+from services.history_service import HistoryService
 
 from assistant import (
     AssistantEngine,
@@ -300,7 +301,15 @@ if user_input:
                 render_assistant_response(
                     original_response
                 )
+                
+                # Save successful AI interaction
 
+                HistoryService.save(
+                    user_input,
+                    original_response,
+                    source="AI Assistant",
+                )
+                
                 # Save original response
 
                 st.session_state.assistant_messages.append(
