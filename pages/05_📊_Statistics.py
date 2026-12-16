@@ -2,12 +2,11 @@ import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
 from stats.engine import StatisticsEngine
+from services.history_service import HistoryService
 
 st.title("📊 Statistics Calculator")
 st.caption("Descriptive statistics, probability analysis and regression.")
-
 st.divider()
-
 
 def parse_dataset(raw):
     try:
@@ -59,6 +58,11 @@ with descriptive_tab:
                 data,
                 sample=sample,
             )
+            HistoryService.save(
+                f"Descriptive Statistics: Dataset={data}, Sample={sample}",
+                result,
+                source="Statistics",
+            )
 
             st.success("Statistics calculated.")
 
@@ -106,7 +110,11 @@ with frequency_tab:
         try:
             data = parse_dataset(frequency_input)
             result = StatisticsEngine.frequency_distribution(data)
-
+            HistoryService.save(
+                f"Frequency Distribution: Dataset={data}",
+                result,
+                source="Statistics",
+            )
             display_table(result)
 
             percentile_value = st.number_input(
@@ -179,17 +187,18 @@ with analysis_tab:
         value="2, 4, 6, 8, 10",
         key="analysis_y",
     )
+    
+    covariance_type = st.radio(
+        "Covariance type",
+        ["Population", "Sample"],
+        horizontal=True,
+    )
 
     if st.button("Analyze Relationship", type="primary"):
         try:
             x_data = parse_dataset(x_input)
             y_data = parse_dataset(y_input)
 
-            covariance_type = st.radio(
-                "Covariance type",
-                ["Population", "Sample"],
-                horizontal=True,
-            )
             covariance = StatisticsEngine.covariance(
                 x_data,
                 y_data,
@@ -200,15 +209,28 @@ with analysis_tab:
                 x_data,
                 y_data,
             )
+            HistoryService.save(
+                (
+                    f"Correlation & Regression: "
+                    f"X={x_data}, Y={y_data}, "
+                    f"Covariance Type={covariance_type}"
+                ),
+                {
+                    "covariance": covariance,
+                    "correlation": correlation,
+                    "regression": regression,
+                },
+                source="Statistics",
+            )
 
             st.subheader("Results")
 
-            col1, col2, col3 = st.columns(3)
+            col1, col2, col3, col4 = st.columns(4)
 
             col1.metric("Covariance", f"{covariance:.6g}")
             col2.metric("Correlation", f"{correlation:.6g}")
             col3.metric("R-squared", f"{regression['r_squared']:.6g}")
-
+            col4.metric("Slope", f"{regression['slope']:.6g}")
             st.write(
                 f"**Regression equation:** "
                 f"y = {regression['slope']:.6g}x "
