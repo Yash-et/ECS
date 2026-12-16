@@ -6,9 +6,8 @@ from assistant import AssistantEngine, OpenAIProvider
 from assistant.provider import (
     AssistantConfigurationError,
     AssistantProviderError,
+    create_provider,
 )
-
-
 class FakeProvider:
     def __init__(self, answer="Test response"):
         self.answer = answer
@@ -118,7 +117,7 @@ def test_assistant_limits_history_length():
 
 def test_openai_provider_rejects_missing_api_key(monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
-
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     with pytest.raises(AssistantConfigurationError):
         OpenAIProvider()
 
@@ -239,17 +238,13 @@ def test_create_provider_rejects_unknown_provider(monkeypatch):
     with pytest.raises(AssistantConfigurationError):
         create_provider()
 
-
 def test_create_provider_rejects_missing_groq_key(monkeypatch):
-    import assistant.provider as provider_module
-
-    monkeypatch.setattr(provider_module, "load_dotenv", lambda: None)
-
+    monkeypatch.setattr(
+        "assistant.provider.load_dotenv",
+        lambda *args, **kwargs: None,
+    )
     monkeypatch.setenv("AI_PROVIDER", "groq")
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
-    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
-
-    from assistant.provider import AssistantConfigurationError
 
     with pytest.raises(AssistantConfigurationError):
-        provider_module.create_provider()
+        create_provider()
