@@ -1,15 +1,16 @@
-
+from unittest import result
 from sympy import simplify, expand, factor, collect, together, cancel
-
 from symbolic.parser import SymbolicParser
-
-
+import sympy as sp
 class AlgebraEngine:
 
     @staticmethod
     def simplify(expression: str):
         expr = SymbolicParser.parse(expression)
-        return simplify(expr)
+        result = simplify(expr)
+        return factor(result)
+        #result = sp.factor(sp.simplify(expr))
+        #return simplify(expr)
 
     @staticmethod
     def expand(expression: str):

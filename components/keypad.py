@@ -9,6 +9,11 @@ BUTTONS = [
     ["pi", "e", "exp(", "factorial(", "C"],
 ]
 
+DISPLAY_LABELS = {
+    "*": "×",
+    "-": "−",
+    "+": "＋",
+}
 
 def draw_keypad():
     """Render the scientific calculator keypad."""
@@ -22,7 +27,7 @@ def draw_keypad():
         for col_idx, (col, button) in enumerate(zip(cols, row)):
             with col:
                 if st.button(
-                    button,
+                    DISPLAY_LABELS.get(button, button),
                     key=f"btn_{row_idx}_{col_idx}",
                     use_container_width=True,
                 ):
