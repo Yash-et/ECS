@@ -1,5 +1,6 @@
 import streamlit as st
 from programmer.engine import ProgrammerEngine
+from services.history_service import HistoryService
 
 st.set_page_config(
     page_title="Programmer Calculator",
@@ -55,7 +56,11 @@ with base_tab:
                 input_value,
                 base_options[source_name],
             )
-
+            HistoryService.save(
+                f"Base Conversion: {input_value} ({source_name})",
+                results,
+                source="Programmer",
+            )
             st.success("Conversion successful.")
 
             result_columns = st.columns(2)
@@ -131,7 +136,14 @@ with bitwise_tab:
                 b=operand_b,
                 width=width,
             )
-
+            HistoryService.save(
+                (
+                    f"Bitwise {operation}: A={operand_a}, "
+                    f"B={operand_b}, Width={width}"
+                ),
+                result,
+                source="Programmer",
+            )
             st.success("Operation completed.")
 
             st.metric("Unsigned Decimal", result["decimal_unsigned"])
@@ -189,6 +201,11 @@ with ieee_tab:
             result = ProgrammerEngine.ieee754(
                 value=value,
                 precision=precision,
+            )
+            HistoryService.save(
+                f"IEEE-754: Value={value}, Precision={precision}-bit",
+                result,
+                source="Programmer",
             )
 
             st.success("IEEE-754 representation generated.")
