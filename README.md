@@ -35,6 +35,11 @@ Though OO7-Programmer Calci in progress..and now completed]
 
 ![ECS- Matrix Calculator](https://github.com/user-attachments/assets/8892a62d-9aed-4f9c-a746-a84c3165d0e8)
 
+### Graphing Calculator
+![ECS- Graphing Calculator](https://github.com/user-attachments/assets/6befaec6-1174-4570-b327-a533e5e069e3)
+
+![ECS- Graphing Calculator](https://github.com/user-attachments/assets/50ba9519-e27c-4259-a2b9-c388e97d870f)
+
 ### Symbolic Mathematics
 
 ![ECS- Symbolic Mathematics](https://github.com/user-attachments/assets/654117eb-cdb3-4961-84ae-e7422d4ed36e)
@@ -66,5 +71,8 @@ Though OO7-Programmer Calci in progress..and now completed]
 ![ECS- AI Assistant-Test-2](https://github.com/user-attachments/assets/40527687-4050-4f68-8391-8e619757a79c)
 
 ### History
-
 ![ECS- History](https://github.com/user-attachments/assets/60969836-5dea-4c12-a62d-3d9922ed344c)
+<h3 align="center">Testing</h3>
+
+![ECS-History-v1](https://github.com/user-attachments/assets/53317381-923e-4a70-a337-9de03147d85f)
+<h3 align="center">v0.1</h3>
