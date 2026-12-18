@@ -23,6 +23,8 @@ Though OO7-Programmer Calci in progress..and now completed]
 
 [Dec 10 => Going with OO8...]
 
+[Dec 18 => Final Documentation will be updated soon]
+
 ## Homepage
 
 ![ECS Homepage — Streamlit application](https://github.com/user-attachments/assets/9bbf398e-7e95-4265-bc09-b18f099f96a0)
