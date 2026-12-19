@@ -1,12 +1,12 @@
 # Engineering Calculator Suite Roadmap
 
-## Current Module Tracker — ECS v1.0
+## Current Module Tracker - ECS v1.0
 
 Implementation order:
 
-- [x] 01 — Home
-- [x] 02 — Scientific Calculator
-- [x] 03 — Graphing Calculator
+- [x] 01 - Home
+- [x] 02 - Scientific Calculator
+- [x] 03 - Graphing Calculator
   - [x] Single-function plotting
   - [x] Multiple-function plotting (up to five functions)
   - [x] Interactive Plotly graph
@@ -14,7 +14,7 @@ Implementation order:
   - [x] Graph History integration
   - [x] Backend unit tests (21 passed)
   - [x] Manual functional testing
-- [x] 04 — Matrix Calculator
+- [x] 04 - Matrix Calculator
   - [x] Matrix arithmetic
   - [x] Scalar multiplication
   - [x] Transpose
@@ -22,18 +22,18 @@ Implementation order:
   - [x] Rank and LU decomposition
   - [x] Linear system solver
   - [x] Streamlit interface and manual testing
-- [x] 04.1 — Symbolic Mathematics
+- [x] 04.1 - Symbolic Mathematics
   - [x] Parser and formatter
   - [x] Algebra operations
   - [x] Calculus operations
   - [x] Equation and system solvers
   - [x] Streamlit interface
-- [x] 05 — Statistics
-- [x] 06 — Finance
-- [x] 07 — Programmer Calculator
-- [x] 08 — Unit Converter
-- [x] 09 — AI Assistant
-- [x] 10 — History
+- [x] 05 - Statistics
+- [x] 06 - Finance
+- [x] 07 - Programmer Calculator
+- [x] 08 - Unit Converter
+- [x] 09 - AI Assistant
+- [x] 10 - History
 
 ### Current regression status
 
@@ -88,7 +88,7 @@ Stable - ECS v1.0
 
 ### Status
 
-Stable — ECS v1.0
+Stable - ECS v1.0
 ---
 
 ## ✅ Milestone 4 - Symbolic Mathematics
@@ -159,7 +159,7 @@ Future enhancements:
 
 ---
 
-## 🚧 Milestone 9 - AI Assistant
+## ✅ Milestone 9 - AI Assistant
 
 - [x] LLM provider abstraction
 - [x] Assistant chat interface
@@ -167,9 +167,9 @@ Future enhancements:
 - [x] Mathematical response formatting
 - [x] Error handling and configuration
 - [x] History integration
-- [ ] Deterministic Symbolic Mathematics integration
-- [ ] Safe mathematical validation integration
-- [ ] Final integration regression testing
+- [x] Deterministic Symbolic Mathematics integration
+- [x] Safe mathematical validation integration
+- [x] Final integration regression testing
 
 Future enhancements:
 - [ ] OCR-based mathematical input
@@ -277,7 +277,7 @@ Features:
 - Full project regression (273 passed)
 ---
 
-## Symbolic Mathematics — Sprint 1
+## Symbolic Mathematics - Sprint 1
 
 - [x] Create symbolic mathematics package
 - [x] Implement expression parser
@@ -293,7 +293,7 @@ Features:
 - [x] Streamlit interface
 - [x] Comprehensive backend tests (27 passed)
 
-## Symbolic Mathematics — Sprint 2
+## Symbolic Mathematics - Sprint 2
 - [x] Implement algebra engine
 - [x] Implement simplification, expansion and factorization
 - [x] Implement collection and substitution
@@ -311,7 +311,7 @@ Features:
 - [x] Integration with calculator history
 - [x] Module regression testing
 
-### Symbolic Mathematics — Sprint 3: Streamlit Interface
+### Symbolic Mathematics - Sprint 3: Streamlit Interface
 - [x] Create independent symbolic package
 - [x] Implement expression parser and formatter
 - [x] Implement algebra engine
@@ -324,7 +324,7 @@ Features:
 - [x] Integrate symbolic calculations with history
 - [x] Complete module regression testing (273 full-suite tests passed)
 
-## Statistics — Module 05
+## Statistics - Module 05
 
 ### Sprint 1: Statistics Engine
 - [x] Descriptive statistics
@@ -433,8 +433,8 @@ Features:
 - [x] Improve mathematical response formatting and LaTeX rendering
 - [x] Test mathematical, algebraic, calculus, and engineering prompts
 - [x] Add unit tests for provider and assistant engine
-- [ ] Integrate existing Symbolic Mathematics module for deterministic calculations
-- [ ] Perform final regression testing
+- [x] Integrate existing Symbolic Mathematics module for deterministic calculations
+- [x] Perform final regression testing
 
 ### Safe Mathematical Expression Parser
 
@@ -448,4 +448,4 @@ Features:
 - [x] Dedicated parser test suite
 - [x] Integrate SafeExpressionParser into symbolic/parser.py
 - [x] Regression testing across Algebra, Calculus and Equations
-- [ ] Integrate safe validation into AI Assistant
+- [x] Integrate safe validation into AI Assistant
