@@ -1,80 +1,223 @@
-ECS - Engineering Calculator Suite 
+# ECS - Engineering Calculator Suite
 
-A Streamlit based software which performs functions more than a calculator and at par with a standard tool.
+**ECS (Engineering Calculator Suite)** is a modular, Streamlit-based engineering and mathematics application that brings scientific computation, symbolic mathematics, graphing, statistics, finance, programming utilities, unit conversion, and AI-assisted problem solving into one interface.
 
-[Left in between testing, updated version soon...changes in place due to package version updates]
+## Features
 
-[Update (Oct 6): Page 3 ready, updates in rest of the pages along with AI integration]
+ECS v1.0 includes ten functional modules:
 
-[Update (Oct 8): Working on different project, but github commits are accounted in that repos. This will soon be resumed.]
+| Module | Features |
+|---|---|
+| Scientific Calculator | Scientific expressions, mathematical functions, memory operations, precision control and calculation history |
+| Graphing Calculator | Interactive Plotly graphs, multiple functions (up to five), zoom, pan and graph history |
+| Matrix Calculator | Matrix arithmetic, determinant, inverse, rank, LU decomposition and linear systems |
+| Symbolic Mathematics | Simplification, expansion, factorization, differentiation, integration, limits, Taylor series and equation solving |
+| Statistics | Descriptive statistics, distributions, percentiles, Z-scores, outlier detection, correlation and regression |
+| Finance | Interest, EMI, present/future value, CAGR and loan amortization |
+| Programmer Calculator | Number-base conversion, bitwise operations, signed/unsigned integers and IEEE-754 representation |
+| Unit Converter | Conversion across supported engineering and scientific unit categories |
+| AI Assistant | LLM-powered assistance with deterministic symbolic mathematics integration and safe expression validation |
+| History | Centralized calculation history and supported export functionality |
 
-[Working screenshots are in progress, again commit history issues..]
+## Technology Stack
 
-[Today existing work screenshots will be updated.]
+- Python
+- Streamlit
+- NumPy and Pandas
+- SymPy
+- SciPy
+- Plotly
+- SQLite
+- OpenAI-compatible API integration
+- Pytest
 
-[For now some of the pages uploaded. @ 5:06 AM]
+## Project Structure
 
-[Again...sorry for the delay...updated version would be here soon.]
+```text
+ECS/
+├── assistant/       # AI assistant and provider integration
+├── components/      # Shared UI components
+├── config/          # Application configuration
+├── converter/       # Unit conversion engine
+├── core/            # Scientific calculator engine
+├── database/        # Database functionality
+├── docs/            # Project documentation and roadmap
+├── finance/         # Finance calculations
+├── graphing/        # Graphing engine
+├── pages/           # Streamlit application pages
+├── programmer/      # Programmer calculator
+├── services/        # Shared application services
+├── stats/           # Statistics engine
+├── symbolic/        # Symbolic mathematics and safe parser
+├── tests/           # Automated test suite
+├── app.py           # Application entry point
+├── requirements.txt
+└── README.md
+```
 
-[Till page 6 working screenshots have been attached]
+## Installation
 
-[Dec 8 => Work of prototype for v1.0 in progress and will be updated here soon. Stick with me, till the end..
-Though OO7-Programmer Calci in progress..and now completed]
+### 1. Clone the repository
 
-[Dec 10 => Going with OO8...]
+```bash
+git clone https://github.com/Yash-et/ECS.git
+cd ECS
+```
 
-[Dec 18 => Final Documentation will be updated soon]
+### 2. Create a virtual environment
 
-## Homepage
+```bash
+python -m venv .venv
+```
 
-![ECS Homepage — Streamlit application](https://github.com/user-attachments/assets/9bbf398e-7e95-4265-bc09-b18f099f96a0)
+Activate it:
 
-### Scientific Calculator
+**Windows PowerShell**
 
-![ECS -Scientific Calculator](https://github.com/user-attachments/assets/d39ad586-773d-4f1d-9481-5adde05f22a9)
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-### Matrix Calculator
+**macOS / Linux**
 
-![ECS- Matrix Calculator](https://github.com/user-attachments/assets/8892a62d-9aed-4f9c-a746-a84c3165d0e8)
+```bash
+source .venv/bin/activate
+```
 
-### Graphing Calculator
-![ECS- Graphing Calculator](https://github.com/user-attachments/assets/6befaec6-1174-4570-b327-a533e5e069e3)
+### 3. Install dependencies
 
-![ECS- Graphing Calculator](https://github.com/user-attachments/assets/50ba9519-e27c-4259-a2b9-c388e97d870f)
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
 
-### Symbolic Mathematics
+### 4. Configure environment variables
 
-![ECS- Symbolic Mathematics](https://github.com/user-attachments/assets/654117eb-cdb3-4961-84ae-e7422d4ed36e)
+Create your local environment file:
 
-### Statistics Calculator
+```powershell
+Copy-Item .env.example .env
+```
 
-![ECS- Symbolic Calculator](https://github.com/user-attachments/assets/8788286f-90ec-4e56-ae05-c91004727b6b)
+Configure the required provider and API key in `.env`:
 
-## Programmer Calculator
+```env
+AI_PROVIDER=groq
 
-![ECS- Base Convertor](https://github.com/user-attachments/assets/1374575e-3bb2-4e60-a9f7-b186608f6027)
+GROQ_API_KEY=
+OPENAI_API_KEY=
 
-![ECS- BITWISE Convertor](https://github.com/user-attachments/assets/3918a0bc-14c8-468f-ba85-36119e2fa14b)
+AI_MODEL=
+AI_BASE_URL=
+```
 
-![ECS- IEEE-754 Convertor](https://github.com/user-attachments/assets/2eacf42a-a4e9-4661-86a1-ac2ee0883ac3)
+Add the API key for your selected provider. Keep credentials private and never commit `.env`.
 
-## Unit Converter
+### 5. Run the application
 
-![ECS- Unit Converter-Length](https://github.com/user-attachments/assets/702a4266-ff55-4661-abf3-9123e3626d45)
+```bash
+streamlit run app.py
+```
 
-![ECS- Unit Converter-Speed](https://github.com/user-attachments/assets/1d6a7a13-838d-4e90-b122-667581065df1)
+The application will be available at the local Streamlit URL displayed in the terminal.
 
-![ECS- Unit Converter-Temperature](https://github.com/user-attachments/assets/1f3916e5-3e00-45b1-a8d9-d64c23ef0e57)
+## AI Assistant Architecture
 
-## AI Assistant Testing
+The AI Assistant combines two approaches:
 
-![ECS- AI Assistant-Test-1](https://github.com/user-attachments/assets/5e190567-bb0f-4ec5-818b-fb755bb164d7)
+- **LLM-based assistance:** Handles general conversational, mathematical and engineering questions through the configured provider.
+- **Deterministic symbolic computation:** Recognized mathematical commands are routed to the existing SymPy-based symbolic mathematics engine.
 
-![ECS- AI Assistant-Test-2](https://github.com/user-attachments/assets/40527687-4050-4f68-8391-8e619757a79c)
+A safe mathematical expression parser validates supported expressions and rejects unsafe or excessive inputs before evaluation.
 
-### History
-![ECS- History](https://github.com/user-attachments/assets/60969836-5dea-4c12-a62d-3d9922ed344c)
-<h3 align="center">Testing</h3>
+This separation helps keep supported symbolic calculations deterministic rather than relying on generated numerical answers.
 
-![ECS-History-v1](https://github.com/user-attachments/assets/53317381-923e-4a70-a337-9de03147d85f)
-<h3 align="center">v0.1</h3>
+## Testing
+
+Run the complete test suite:
+
+```bash
+python -m pytest -v
+```
+
+**Latest verified project regression: 302 tests passed.**
+
+## Documentation
+
+See [`docs/ROADMAP.md`](docs/ROADMAP.md) for module implementation progress and the ECS v1.0 release checklist.
+
+## Project Status
+
+**Version:** ECS v1.0  
+**Status:** Final release preparation
+
+ECS v1.0 focuses on completing and integrating the ten core modules, maintaining modular architecture, validating mathematical inputs and providing a unified engineering calculator experience.
+
+## Screenshots
+
+### 1. Home
+
+![ECS Homepage](https://github.com/user-attachments/assets/9bbf398e-7e95-4265-bc09-b18f099f96a0)
+
+### 2. Scientific Calculator
+
+![Scientific Calculator](https://github.com/user-attachments/assets/d39ad586-773d-4f1d-9481-5adde05f22a9)
+
+### 3. Graphing Calculator
+
+![Graphing Calculator](https://github.com/user-attachments/assets/a229af4c-4317-48fc-9a83-6c2362bfbc1c)
+
+### 4. Matrix Calculator
+
+![Matrix Calculator](https://github.com/user-attachments/assets/8892a62d-9aed-4f9c-a746-a84c3165d0e8)
+
+### 5. Symbolic Mathematics
+
+![Symbolic Mathematics](https://github.com/user-attachments/assets/654117eb-cdb3-4961-84ae-e7422d4ed36e)
+
+### 6. Statistics
+
+![Statistics Calculator](https://github.com/user-attachments/assets/8788286f-90ec-4e56-ae05-c91004727b6b)
+
+### 7. Finance
+
+![Finance Calculator](https://github.com/user-attachments/assets/a20a132f-08d1-48fa-8bb8-7cb2542637b7)
+
+![Finance Calculator](https://github.com/user-attachments/assets/fbeb6e22-13f2-4a51-82ee-6a60a8280daa)
+
+
+### 8. Programmer Calculator
+
+![Programmer Calculator - Base Conversion](https://github.com/user-attachments/assets/1374575e-3bb2-4e60-a9f7-b186608f6027)
+
+![Programmer Calculator - Bitwise Operations](https://github.com/user-attachments/assets/3918a0bc-14c8-468f-ba85-36119e2fa14b)
+
+![Programmer Calculator - IEEE-754](https://github.com/user-attachments/assets/2eacf42a-a4e9-4661-86a1-ac2ee0883ac3)
+
+### 9. Unit Converter
+
+![Unit Converter - Length](https://github.com/user-attachments/assets/702a4266-ff55-4661-abf3-9123e3626d45)
+
+![Unit Converter - Speed](https://github.com/user-attachments/assets/1d6a7a13-838d-4e90-b122-667581065df1)
+
+![Unit Converter - Temperature](https://github.com/user-attachments/assets/1f3916e5-3e00-45b1-a8d9-d64c23ef0e57)
+
+### 10. AI Assistant
+
+![AI Assistant - Test 1](https://github.com/user-attachments/assets/5e190567-bb0f-4ec5-818b-fb755bb164d7)
+
+![AI Assistant - Test 2](https://github.com/user-attachments/assets/40527687-4050-4f68-8391-8e619757a79c)
+
+### 11. History
+
+![Calculation History](https://github.com/user-attachments/assets/60969836-5dea-4c12-a62d-3d9922ed344c)
+
+## Project Status
+
+**Version:** ECS v1.0
+
+**Status:** Final release preparation
+
+## Documentation
+
+[[Roadmap link](https://github.com/Yash-et/ECS/blob/main/docs/ROADMAP.md)]
