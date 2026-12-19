@@ -1,12 +1,12 @@
 from assistant.provider import AssistantProvider
-
-
+from assistant.math_router import DeterministicMathRouter
 class AssistantEngine:
     MAX_MESSAGE_LENGTH = 12000
     MAX_HISTORY_MESSAGES = 20
 
     def __init__(self, provider: AssistantProvider):
         self.provider = provider
+        self.math_router = DeterministicMathRouter()
 
     @staticmethod
     def _validate_message(message: str) -> str:
@@ -56,6 +56,12 @@ class AssistantEngine:
                 "role": role,
                 "content": content.strip(),
             })
+
+        # Deterministic symbolic calculations take priority over the LLM.
+        math_response = self.math_router.route(message)
+
+        if math_response is not None:
+            return math_response
 
         messages = [
             *valid_history,
