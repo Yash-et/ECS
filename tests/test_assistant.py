@@ -281,3 +281,21 @@ def test_assistant_does_not_fall_back_for_invalid_math():
 
     assert "Deterministic calculation error" in result
     assert provider.messages is None
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "simplify __import__('os')",
+        "differentiate x^1001",
+        "factor x.__class__",
+    ],
+)
+def test_assistant_blocks_unsafe_math_without_provider_fallback(message):
+    provider = FakeProvider("This must not be returned")
+    engine = AssistantEngine(provider)
+
+    result = engine.chat(message)
+
+    assert "Deterministic calculation error" in result
+    assert provider.messages is None

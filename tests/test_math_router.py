@@ -83,3 +83,33 @@ def test_ordinary_message_is_not_routed(router):
 
 def test_general_math_question_is_not_routed(router):
     assert router.route("Why is the derivative useful in physics?") is None
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "simplify __import__('os')",
+        "expand open('test.txt')",
+        "factor x.__class__",
+        "simplify eval('1+1')",
+        "differentiate sin.__call__(x)",
+        "simplify x^1001",
+        "factor " + ("x+" * 260) + "1",
+    ],
+)
+def test_unsafe_or_excessive_expressions_are_rejected(router, message):
+    result = router.route(message)
+
+    assert "Deterministic calculation error" in result
+    assert "Deterministic result (SymPy)" not in result
+
+def test_safe_parser_accepts_implicit_multiplication(router):
+    result = router.route("simplify 2x + 3x")
+
+    assert "Deterministic result (SymPy)" in result
+    assert "`5*x`" in result
+
+def test_safe_parser_accepts_supported_functions(router):
+    result = router.route("differentiate sin(x)")
+
+    assert "Deterministic result (SymPy)" in result
+    assert "`cos(x)`" in result
