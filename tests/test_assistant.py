@@ -248,3 +248,36 @@ def test_create_provider_rejects_missing_groq_key(monkeypatch):
 
     with pytest.raises(AssistantConfigurationError):
         create_provider()
+
+
+def test_assistant_uses_deterministic_math_before_provider():
+    provider = FakeProvider("This should not be returned")
+    engine = AssistantEngine(provider)
+
+    result = engine.chat("differentiate x^2")
+
+    assert "Deterministic result (SymPy)" in result
+    assert "`2*x`" in result
+    assert provider.messages is None
+
+
+def test_assistant_falls_back_to_provider_for_general_questions():
+    provider = FakeProvider("Newton's second law is F = ma.")
+    engine = AssistantEngine(provider)
+
+    result = engine.chat("Explain Newton's second law.")
+
+    assert result == "Newton's second law is F = ma."
+    assert provider.messages[-1]["content"] == (
+        "Explain Newton's second law."
+    )
+
+
+def test_assistant_does_not_fall_back_for_invalid_math():
+    provider = FakeProvider("Incorrect LLM calculation")
+    engine = AssistantEngine(provider)
+
+    result = engine.chat("simplify __import__('os')")
+
+    assert "Deterministic calculation error" in result
+    assert provider.messages is None
