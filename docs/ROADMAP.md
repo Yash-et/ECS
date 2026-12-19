@@ -4,7 +4,7 @@
 
 Implementation order:
 
-- [x] 01 - Home
+- [x] 01 - Home (Initial implementation)
 - [x] 02 - Scientific Calculator
 - [x] 03 - Graphing Calculator
   - [x] Single-function plotting
@@ -35,11 +35,21 @@ Implementation order:
 - [x] 09 - AI Assistant
 - [x] 10 - History
 
+## ECS v1.0 - Final Release Checklist
+
+- [ ] Final Home page refresh
+- [ ] Review README for current modules, installation and configuration
+- [ ] Verify application startup and multipage navigation
+- [ ] Perform final manual smoke testing
+- [ ] Run full regression suite (302 passed)
+- [ ] Verify clean Git working tree and pushed changes
+
 ### Current regression status
 
 - [x] Graphing tests (21 passed)
 - [x] History tests (10 passed)
-- [x] Full project regression (273 passed)
+- [x] AI Assistant and math router tests (46 passed)
+- [x] Full project regression (302 passed)
 
 ## ✅ Milestone 1 - Foundation
 
