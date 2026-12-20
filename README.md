@@ -211,7 +211,3 @@ ECS v1.0 focuses on completing and integrating the ten core modules, maintaining
 ### 11. History
 
 ![Calculation History](https://github.com/user-attachments/assets/60969836-5dea-4c12-a62d-3d9922ed344c)
-
-## Documentation
-
-[[Roadmap link](https://github.com/Yash-et/ECS/blob/main/docs/ROADMAP.md)]
