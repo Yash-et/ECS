@@ -4,7 +4,7 @@
 
 Implementation order:
 
-- [x] 01 - Home (Initial implementation)
+- [x] 01 - Home
 - [x] 02 - Scientific Calculator
 - [x] 03 - Graphing Calculator
   - [x] Single-function plotting
