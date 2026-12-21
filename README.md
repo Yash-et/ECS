@@ -113,9 +113,8 @@ AI_BASE_URL=
 
 Add the API key for your selected provider. Keep credentials private and never commit `.env`.
 
-For Groq's case, one can fetch from https://console.groq.com
+For Groq's case, one can fetch API Key from https://console.groq.com
 
-Happy coding !
 ### 5. Run the application
 
 ```bash
@@ -153,6 +152,7 @@ See [`docs/ROADMAP.md`](docs/ROADMAP.md) for module implementation progress and 
 
 **Version:** ECS v1.0  
 **Status:** Released
+Happy coding !
 
 ECS v1.0 delivers all ten core modules in an integrated engineering calculator suite, featuring a modular architecture, validated mathematical inputs, calculation history, and AI-assisted mathematical support.
 
