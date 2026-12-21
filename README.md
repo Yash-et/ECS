@@ -112,7 +112,8 @@ AI_BASE_URL=
 ```
 
 Add the API key for your selected provider. Keep credentials private and never commit `.env`.
-
+For Groq's case, one can fetch from https://console.groq.com
+Happy coding !
 ### 5. Run the application
 
 ```bash
