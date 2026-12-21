@@ -155,9 +155,13 @@ ECS v1.0 focuses on completing and integrating the ten core modules, maintaining
 
 ## Screenshots
 
-### 1. Home
+### app
+![ECS App](https://github.com/user-attachments/assets/9bbf398e-7e95-4265-bc09-b18f099f96a0)
 
-![ECS Homepage](https://github.com/user-attachments/assets/9bbf398e-7e95-4265-bc09-b18f099f96a0)
+### 1. Home
+![ECS Home](https://github.com/user-attachments/assets/6561c6fb-006b-4f0a-9082-8224a6599ceb)
+
+![ECS Home](https://github.com/user-attachments/assets/067524e1-e8f6-4fd8-b4fb-75c6b7806207)
 
 ### 2. Scientific Calculator
 
