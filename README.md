@@ -148,10 +148,10 @@ See [`docs/ROADMAP.md`](docs/ROADMAP.md) for module implementation progress and 
 
 ## Project Status
 
-**Version:** ECS v1.0  
+**Version:** ECS v1.0
 **Status:** Final release preparation
 
-ECS v1.0 focuses on completing and integrating the ten core modules, maintaining modular architecture, validating mathematical inputs and providing a unified engineering calculator experience. ECS v1.1 is in progress.
+ECS v1.0 focuses on completing and integrating the ten core modules, maintaining modular architecture, validating mathematical inputs and providing a unified engineering calculator experience.
 
 ## Screenshots
 

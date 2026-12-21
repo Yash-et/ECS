@@ -35,11 +35,21 @@ Implementation order:
 - [x] 09 - AI Assistant
 - [x] 10 - History
 
+## ECS v1.0 - Final Release Checklist
+
+- [ ] Final Home page refresh
+- [ ] Review README for current modules, installation and configuration
+- [ ] Verify application startup and multipage navigation
+- [ ] Perform final manual smoke testing
+- [ ] Run full regression suite (302 passed)
+- [ ] Verify clean Git working tree and pushed changes
+
 ### Current regression status
 
 - [x] Graphing tests (21 passed)
 - [x] History tests (10 passed)
-- [x] Full project regression (273 passed)
+- [x] AI Assistant and math router tests (46 passed)
+- [x] Full project regression (302 passed)
 
 ## ✅ Milestone 1 - Foundation
 
@@ -159,7 +169,7 @@ Future enhancements:
 
 ---
 
-## 🚧 Milestone 9 - AI Assistant
+## ✅ Milestone 9 - AI Assistant
 
 - [x] LLM provider abstraction
 - [x] Assistant chat interface
@@ -167,9 +177,9 @@ Future enhancements:
 - [x] Mathematical response formatting
 - [x] Error handling and configuration
 - [x] History integration
-- [ ] Deterministic Symbolic Mathematics integration
-- [ ] Safe mathematical validation integration
-- [ ] Final integration regression testing
+- [x] Deterministic Symbolic Mathematics integration
+- [x] Safe mathematical validation integration
+- [x] Final integration regression testing
 
 Future enhancements:
 - [ ] OCR-based mathematical input
@@ -433,8 +443,8 @@ Features:
 - [x] Improve mathematical response formatting and LaTeX rendering
 - [x] Test mathematical, algebraic, calculus, and engineering prompts
 - [x] Add unit tests for provider and assistant engine
-- [ ] Integrate existing Symbolic Mathematics module for deterministic calculations
-- [ ] Perform final regression testing
+- [x] Integrate existing Symbolic Mathematics module for deterministic calculations
+- [x] Perform final regression testing
 
 ### Safe Mathematical Expression Parser
 
@@ -448,4 +458,4 @@ Features:
 - [x] Dedicated parser test suite
 - [x] Integrate SafeExpressionParser into symbolic/parser.py
 - [x] Regression testing across Algebra, Calculus and Equations
-- [ ] Integrate safe validation into AI Assistant
+- [x] Integrate safe validation into AI Assistant
